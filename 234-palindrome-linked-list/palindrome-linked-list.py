@@ -4,42 +4,37 @@
 #         self.val = val
 #         self.next = next
 class Solution:
-    def isPalindrome(self, head: Optional[ListNode]) -> bool:
-        # arr = []
 
-        # temp = head
-        # while temp:
-        #     arr.append(temp.val)
-        #     temp = temp.next
-
-        # return arr == arr[::-1]
-
-        slow, fast = head, head
-
-        while fast and fast.next:
-            slow = slow.next
-            fast = fast.next.next
-
-        prev = None
-        curr = slow
-
+    def rev(self, head):
+        prev, curr = None, head
         while curr:
             nxt = curr.next
             curr.next = prev
             prev = curr
             curr = nxt
 
-        left, right = head, prev
+        return prev
 
-        while right:
-            if left.val != right.val:
+    def isPalindrome(self, head: ListNode | None) -> bool:
+
+        slow, fast = head, head
+
+
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+
+        head2 = self.rev(slow)
+        head1 = head
+
+        while head2:
+            if head1.val != head2.val:
                 return False
-
-            left = left.next
-            right = right.next
+            head1 = head1.next
+            head2 = head2.next
 
         return True
 
 
-        
+
         
