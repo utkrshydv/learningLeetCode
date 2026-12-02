@@ -4,8 +4,7 @@
 #         self.val = val
 #         self.next = next
 class Solution:
-    def swapPairs(self, head: Optional[ListNode]) -> Optional[ListNode]:
-
+    def swapPairs(self, head: ListNode | None) -> ListNode | None:
         dummy = ListNode()
         dummy.next = head
 
@@ -14,12 +13,11 @@ class Solution:
         while prev.next and prev.next.next:
 
             first = prev.next
-            second = first.next
-
-            nxt = second.next
+            second = prev.next.next
+            third = second.next
 
             second.next = first
-            first.next = nxt
+            first.next = third
             prev.next = second
 
             prev = first
